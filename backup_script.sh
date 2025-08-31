@@ -16,6 +16,14 @@ FILENAME="backup_$(date +%Y-%m-%d_%H-%M-%S).tar.gz"
 echo "Creating backup of $SOURCE_DIR..."
 
 # Главная команда: архивируем папку
+# -c : create (создать архив)
+# -z : gzip (сжать с помощью gzip)
+# -v : verbose (показывать обрабатывакмые файлы)
+# -f : file (указать имя файла архива)
 tar -czvf "$BACKUP_DIR/$FILENAME" "$SOURCE_DIR"
 
+echo "--------------------------------------------"
 echo "Backup created successfully: $BACKUP_DIR/$FILENAME"
+echo "Archive is located at: $BACKUP_DIR/$FILENAME"
+echo "--------------------------------------------"
+
